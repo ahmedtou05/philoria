@@ -5,6 +5,7 @@
 /playwright-report/
 /test-results/
 /src/generated/
+/next-env.d.ts
 /.taste-skill/
 /.impeccable/
 /.env*
