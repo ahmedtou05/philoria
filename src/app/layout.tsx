@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+import { siteConfig } from "@/config/site";
+
 import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+};
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -7,7 +19,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={siteConfig.language} dir={siteConfig.direction}>
       <body>{children}</body>
     </html>
   );
