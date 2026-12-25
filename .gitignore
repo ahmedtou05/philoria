@@ -13,3 +13,6 @@ next-env.d.ts
 # Secrets: only the example file is committed
 .env*
 !.env.example
+
+.vercel
+*.pem
