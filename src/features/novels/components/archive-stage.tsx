@@ -1,46 +1,64 @@
-import type { Novel } from "../types";
+"use client";
 
-import { NovelCover } from "./novel-cover";
+import type { GalleryItem } from "../gallery";
+import { useGallery } from "../hooks/use-gallery";
+
+import { GalleryControls } from "./gallery-controls";
+import { GallerySlide } from "./gallery-slide";
 
 type ArchiveStageProps = {
-  novel: Pick<Novel, "title" | "description" | "cover" | "theme">;
+  items: GalleryItem[];
 };
 
-export function ArchiveStage({ novel }: ArchiveStageProps) {
+export function ArchiveStage({ items }: ArchiveStageProps) {
+  const gallery = useGallery(items.length);
+
+  const currentItem = items[gallery.index];
+
+  if (!currentItem) return null;
+
   return (
     <section
-      className="relative isolate flex min-h-[calc(100svh-var(--header-height))] flex-col"
+      aria-label="معرض الرواية"
+      aria-roledescription="معرض تفاعلي"
+      tabIndex={0}
+      onKeyDown={gallery.handleKeyDown}
+      onWheel={gallery.handleWheel}
+      onPointerDown={gallery.handlePointerDown}
+      onPointerUp={gallery.handlePointerUp}
+      onPointerCancel={gallery.handlePointerCancel}
+      className="relative isolate flex min-h-[calc(100svh-var(--header-height))] touch-pan-y flex-col overflow-x-clip"
       style={{
-        color: novel.theme.foreground,
+        color: currentItem.theme.foreground,
       }}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 motion-safe:transition-colors motion-safe:duration-700"
         style={{
           top: "calc(-1 * var(--header-height))",
-          backgroundColor: novel.theme.background,
+          backgroundColor: currentItem.theme.background,
         }}
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-10 motion-safe:transition-colors motion-safe:duration-700"
         style={{
-          background: `radial-gradient(
-            ellipse at 50% 45%,
-            ${novel.theme.accent}12,
-            transparent 65%
-          )`,
+          backgroundColor: currentItem.theme.accent,
+          maskImage: "radial-gradient(ellipse at 50% 45%, black, transparent 65%)",
         }}
       />
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-8 page-padding py-8">
-        <NovelCover novel={novel} />
+      <GallerySlide item={currentItem} direction={gallery.direction} />
 
-        <p className="max-w-md text-center font-display text-xl leading-loose text-balance opacity-80 md:text-2xl">
-          {novel.description}
-        </p>
+      <div className="flex items-center justify-center page-padding pb-8">
+        <GalleryControls
+          current={gallery.index}
+          total={items.length}
+          onPrevious={gallery.previous}
+          onNext={gallery.next}
+        />
       </div>
     </section>
   );

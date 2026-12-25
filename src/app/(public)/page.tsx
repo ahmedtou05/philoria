@@ -1,10 +1,10 @@
 import { ArchiveStage } from "@/features/novels/components/archive-stage";
-import { featuredNovel } from "@/features/novels/featured";
+import { galleryItems } from "@/features/novels/gallery";
 
 export default function HomePage() {
   return (
     <main>
-      <ArchiveStage novel={featuredNovel} />
+      <ArchiveStage items={galleryItems} />
     </main>
   );
 }

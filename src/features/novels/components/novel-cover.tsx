@@ -8,7 +8,7 @@ type NovelCoverProps = {
 
 export function NovelCover({ novel }: NovelCoverProps) {
   return (
-    <figure className="relative aspect-2/3 w-[min(72vw,42svh,440px)]">
+    <figure className="@container relative aspect-2/3 w-[min(72vw,42svh,440px)]">
       <div className="absolute inset-0 translate-x-2 translate-y-5 bg-black/40 blur-2xl" />
 
       <div className="relative h-full overflow-hidden shadow-2xl">
@@ -27,7 +27,7 @@ export function NovelCover({ novel }: NovelCoverProps) {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-[3%] bg-linear-to-l from-black/40 to-transparent" />
 
         <div className="absolute inset-x-0 top-[8%] text-center">
-          <h1 className="font-display text-[clamp(1.65rem,3.8vw,3rem)] leading-normal font-bold text-[#eee6d5]">
+          <h1 className="px-[8%] font-display text-[10cqw] leading-normal font-bold text-balance text-[#eee6d5]">
             {novel.title}
           </h1>
         </div>
