@@ -9,9 +9,7 @@ export default function HomePage() {
 
       <button>ابدأ القراءة</button>
 
-      <Link href="/about">
-        عن فيلوريا
-      </Link>
+      <Link href="/about">عن فيلوريا</Link>
     </main>
   );
 }
