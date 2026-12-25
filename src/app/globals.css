@@ -9,13 +9,24 @@
   --color-accent: #c7a978;
 }
 
+@theme inline {
+  --font-sans: var(--font-alexandria);
+  --font-display: var(--font-amiri);
+}
+
+:root {
+  --page-gutter: clamp(1.25rem, 4vw, 5rem);
+  --header-height: clamp(4.5rem, 9vh, 6.5rem);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 @layer base {
   html {
     color-scheme: dark;
   }
 
   body {
-    @apply min-h-dvh bg-background text-foreground antialiased;
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
   }
 
   ::selection {
@@ -29,4 +40,8 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+}
+
+@utility page-padding {
+  padding-inline: var(--page-gutter);
 }

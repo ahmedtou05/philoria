@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
 
+import { alexandria, amiri } from "@/config/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +21,11 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang={siteConfig.language} dir={siteConfig.direction}>
+    <html
+      lang={siteConfig.language}
+      dir={siteConfig.direction}
+      className={`${alexandria.variable} ${amiri.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
