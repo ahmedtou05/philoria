@@ -1,0 +1,15 @@
+# .gitignore
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Secrets: only the example file is committed
+.env*
+!.env.example
