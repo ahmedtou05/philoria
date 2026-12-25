@@ -1,15 +1,28 @@
-# .gitignore
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Next.js
 .next/
 out/
-build/
-coverage/
-playwright-report/
-test-results/
-*.tsbuildinfo
-next-env.d.ts
-*.log
 
-# Secrets: only the example file is committed
+# Production
+build/
+
+# Environment variables
 .env*
 !.env.example
+
+# Debug logs
+*.log
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment
+.vercel/
+
+# Operating systems
+.DS_Store
+Thumbs.db
