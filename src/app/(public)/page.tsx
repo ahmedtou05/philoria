@@ -1,15 +1,10 @@
-import Link from "next/link";
+import { ArchiveStage } from "@/features/novels/components/archive-stage";
+import { featuredNovel } from "@/features/novels/featured";
 
 export default function HomePage() {
   return (
     <main>
-      <h1>فيلوريا</h1>
-
-      <p>لكل حكاية بداية.</p>
-
-      <button>ابدأ القراءة</button>
-
-      <Link href="/about">عن فيلوريا</Link>
+      <ArchiveStage novel={featuredNovel} />
     </main>
   );
 }
