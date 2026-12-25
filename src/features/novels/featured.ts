@@ -14,8 +14,8 @@ export const featuredNovel = {
   },
 
   theme: {
-    background: "#0B1018",
+    background: "#090f19",
     foreground: "#E8E3D8",
-    accent: "#C5B298",
+    accent: "#525b63",
   },
 } satisfies Pick<Novel, "title" | "slug" | "description" | "cover" | "theme">;

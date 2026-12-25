@@ -46,10 +46,6 @@ export function useGallery(total: number) {
   function handleWheel(event: WheelEvent<HTMLElement>) {
     if (event.ctrlKey || event.metaKey) return;
 
-    if (document.documentElement.scrollHeight > window.innerHeight + 2) {
-      return;
-    }
-
     const now = performance.now();
 
     if (now - lastWheelTime.current < 700) return;

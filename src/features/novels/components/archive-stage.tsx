@@ -3,6 +3,7 @@
 import type { GalleryItem } from "../gallery";
 import { useGallery } from "../hooks/use-gallery";
 
+import { ArchiveBackground } from "./archive-background";
 import { GalleryControls } from "./gallery-controls";
 import { GallerySlide } from "./gallery-slide";
 
@@ -27,32 +28,16 @@ export function ArchiveStage({ items }: ArchiveStageProps) {
       onPointerDown={gallery.handlePointerDown}
       onPointerUp={gallery.handlePointerUp}
       onPointerCancel={gallery.handlePointerCancel}
-      className="relative isolate flex min-h-[calc(100svh-var(--header-height))] touch-pan-y flex-col overflow-x-clip"
+      className="relative isolate flex h-[calc(100dvh-var(--header-height))] touch-pan-y flex-col overflow-x-clip motion-safe:transition-colors motion-safe:duration-700"
       style={{
         color: currentItem.theme.foreground,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 motion-safe:transition-colors motion-safe:duration-700"
-        style={{
-          top: "calc(-1 * var(--header-height))",
-          backgroundColor: currentItem.theme.background,
-        }}
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-10 motion-safe:transition-colors motion-safe:duration-700"
-        style={{
-          backgroundColor: currentItem.theme.accent,
-          maskImage: "radial-gradient(ellipse at 50% 45%, black, transparent 65%)",
-        }}
-      />
+      <ArchiveBackground theme={currentItem.theme} />
 
       <GallerySlide item={currentItem} direction={gallery.direction} />
 
-      <div className="flex items-center justify-center page-padding pb-8">
+      <div className="flex shrink-0 items-center justify-center page-padding pb-[clamp(0.75rem,3vh,2rem)]">
         <GalleryControls
           current={gallery.index}
           total={items.length}

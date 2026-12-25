@@ -8,7 +8,7 @@ type NovelCoverProps = {
 
 export function NovelCover({ novel }: NovelCoverProps) {
   return (
-    <figure className="@container relative aspect-2/3 w-[min(72vw,42svh,440px)]">
+    <figure className="@container relative aspect-2/3 w-[min(72vw,66.666cqh,440px)]">
       <div className="absolute inset-0 translate-x-2 translate-y-5 bg-black/40 blur-2xl" />
 
       <div className="relative h-full overflow-hidden shadow-2xl">

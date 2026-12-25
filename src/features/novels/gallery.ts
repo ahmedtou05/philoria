@@ -17,12 +17,7 @@ export const galleryItems: GalleryItem[] = [
     type: "cover",
     title: featuredNovel.title,
     description: featuredNovel.description,
-    artwork: {
-      src: "/illustrations/novels/dead-sky/chapter-01.png",
-      alt: "كاي ريو عند أسفل الدرج الحجري والمشرف يحمل فانوساً",
-      width: 1024,
-      height: 1536,
-    },
+    artwork: featuredNovel.cover,
     theme: featuredNovel.theme,
   },
   {
@@ -31,11 +26,16 @@ export const galleryItems: GalleryItem[] = [
     number: 1,
     title: "الليلة التي سقطت فيها السماء",
     description: "لكن قبل ذلك بساعة، كان كاي ريو يجرّ جثة.",
-    artwork: featuredNovel.cover,
+    artwork: {
+      src: "/illustrations/novels/dead-sky/chapter-01.png",
+      alt: "كاي ريو عند أسفل الدرج الحجري والمشرف يحمل فانوساً",
+      width: 1024,
+      height: 1536,
+    },
     theme: {
-      background: "#171210",
+      background: "#15110F",
       foreground: "#EFE5D5",
-      accent: "#BD8260",
+      accent: "#654737",
     },
   },
 ];
